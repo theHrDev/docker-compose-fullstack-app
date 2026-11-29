@@ -1,0 +1,39 @@
+services:
+  web:
+    build: 
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5000
+    container_name: frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  api:
+    build: ./backend
+    container_name: api
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      DB_URI: "mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/fullstackdb?authSource=admin"
+
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+    

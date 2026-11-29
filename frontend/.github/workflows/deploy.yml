@@ -1,0 +1,20 @@
+name: Deploy frontend
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: login to appleboy and use it to deploy
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USER }}
+          key: ${{ secrets.KEY }}
+          script: |
+            cd ~/event/frontend
+            git pull origin main
+            cd ~/event
+            sudo docker compose up -d --build
