@@ -3,7 +3,7 @@ services:
     build: 
       context: ./frontend
       args:
-        VITE_API_URL: http://localhost:5000
+        VITE_API_URL: http://54.221.96.115:5000/api
     container_name: frontend
     ports:
       - "8080:80"
@@ -17,7 +17,7 @@ services:
       - "5000:5000"
     environment:
       PORT: 5000
-      DB_URI: "mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/fullstackdb?authSource=admin"
+      MONGO_URI: "mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/fulldb?authSource=admin"
 
     depends_on:
       - mongo
